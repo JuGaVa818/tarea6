@@ -8,8 +8,37 @@
 </head>
 <body>
     <header class="site-header">
-        <a class="brand" asp-controller="Monitoreo" asp-action="Index">Parqueos · Monitoreo</a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="brand" asp-controller="Monitoreo" asp-action="Index">Parqueos · Monitoreo</a>
+        }
+        else
+        {
+            <a class="brand" asp-controller="Account" asp-action="Login">Parqueos · Monitoreo</a>
+        }
         <span class="header-caption">Estadísticas de movimiento por hora</span>
+        <a class="header-link" asp-controller="Automoviles" asp-action="Index">Automóviles</a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <div class="user-menu">
+                <span class="user-name">@User.Identity.Name</span>
+                @if (User.IsInRole(ParqueoRoles.Administrador))
+                {
+                    <span class="role-badge">Administrador</span>
+                }
+                else if (User.IsInRole(ParqueoRoles.Cajero))
+                {
+                    <span class="role-badge">Cajero</span>
+                }
+                else if (User.IsInRole(ParqueoRoles.ReadOnly))
+                {
+                    <span class="role-badge">Read-only</span>
+                }
+                <form asp-controller="Account" asp-action="Logout" method="post">
+                    <button class="logout-button" type="submit">Cerrar sesión</button>
+                </form>
+            </div>
+        }
     </header>
     <main class="page-content">
         @RenderBody()

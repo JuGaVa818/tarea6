@@ -1,8 +1,10 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
 using Parqueo.Api.Hubs;
 using Parqueo.Repositories;
+using Parqueo.Security;
 
 namespace Parqueo.Api.Controllers;
 
@@ -24,6 +26,7 @@ public sealed class IngresosController(
     }
 
     [HttpPost]
+    [Authorize(Roles = ParqueoRoles.CajeroOAdministrador)]
     [ProducesResponseType<IngresoAutomovil>(StatusCodes.Status201Created)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<IngresoAutomovil>> RegistrarIngresoAsync(
@@ -68,6 +71,7 @@ public sealed class IngresosController(
     }
 
     [HttpPut("{consecutivo:int}/salida")]
+    [Authorize(Roles = ParqueoRoles.CajeroOAdministrador)]
     [ProducesResponseType<IngresoAutomovil>(StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]

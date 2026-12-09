@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Ingresar o registrarse";
+}
+
+<section class="auth-card">
+    <p class="eyebrow">Acceso seguro</p>
+    <h1>Ingresar o registrarse</h1>
+    <p class="intro">Use su cuenta de Google. Si es su primera visita, se creará una cuenta con perfil Read-only.</p>
+
+    @if (ViewData["Error"] is string error)
+    {
+        <div class="feedback error" role="alert">@error</div>
+    }
+
+    <form asp-controller="Account" asp-action="Google" method="post">
+        <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+        <button class="google-button" type="submit">Iniciar sesión / Registrarse con Google</button>
+    </form>
+</section>
